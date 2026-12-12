@@ -1,0 +1,5 @@
+{% extends 'books/base.html' %}
+{% block title %}{{ book.title }}{% endblock %}
+{% block content %}
+<div class="detail-card"><div class="eyebrow">BOOK DETAILS · #{{ book.pk }}</div><h1>{{ book.title }}</h1><p class="author">Written by {{ book.author }}</p><div class="detail-price">Rs. {{ book.price }}</div><p>{{ book.stock }} copies currently in stock.</p><div class="actions"><a class="btn secondary" href="{% url 'book-list' %}">Back to books</a>{% if user.is_authenticated %}<a class="btn" href="{% url 'book-update' book.pk %}">Edit</a><a class="btn danger" href="{% url 'book-delete' book.pk %}">Delete</a>{% endif %}</div></div>
+{% endblock %}

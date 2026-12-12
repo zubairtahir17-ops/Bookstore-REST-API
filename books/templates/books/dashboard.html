@@ -1,0 +1,7 @@
+{% extends 'books/base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow">YOUR SPACE</div><h1>Welcome, {{ user.username }}.</h1><p>Here is the latest bookstore overview.</p></div><a class="btn" href="{% url 'book-create' %}">Add a book</a></div>
+<div class="stats"><div class="stat"><span>Total titles</span><strong>{{ total_books }}</strong></div><div class="stat"><span>Units in stock</span><strong>{{ total_stock }}</strong></div></div>
+<h2>Recently added</h2><div class="book-grid">{% for book in recent_books %}<a class="book-card" href="{% url 'book-detail' book.pk %}"><span class="book-tag">BOOK #{{ book.pk }}</span><h3>{{ book.title }}</h3><p>by {{ book.author }}</p><strong>Rs. {{ book.price }}</strong></a>{% empty %}<p>No books have been added yet.</p>{% endfor %}</div>
+{% endblock %}

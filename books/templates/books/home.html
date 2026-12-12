@@ -1,0 +1,15 @@
+{% extends 'books/base.html' %}
+{% block title %}PageTurner | Discover your next read{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="eyebrow">A LITTLE ESCAPE IN EVERY BOOK</div>
+  <h1>Find your next<br><span>great read.</span></h1>
+  <p>Explore the collection, discover authors, and keep your reading list growing.</p>
+  <div class="actions"><a class="btn" href="{% url 'book-list' %}">Explore books</a><a class="btn secondary" href="{% url 'signup' %}">Join the bookstore</a></div>
+</section>
+<section class="feature-grid">
+  <article class="feature"><strong>01</strong><h3>Explore</h3><p>Browse the complete bookstore collection.</p></article>
+  <article class="feature"><strong>02</strong><h3>Manage</h3><p>Authenticated users can manage inventory.</p></article>
+  <article class="feature"><strong>03</strong><h3>Connect</h3><p>Access the collection through a documented REST API.</p></article>
+</section>
+{% endblock %}

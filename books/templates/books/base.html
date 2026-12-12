@@ -1,0 +1,28 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}PageTurner Bookstore{% endblock %}</title>
+<link rel="stylesheet" href="{% static 'books/css/style.css' %}">
+</head>
+<body>
+<nav class="nav">
+  <a class="brand" href="{% url 'home' %}">PageTurner<span>.</span></a>
+  <div class="navlinks">
+    <a href="{% url 'book-list' %}">Books</a>
+    {% if user.is_authenticated %}
+      <a href="{% url 'dashboard' %}">Dashboard</a>
+      <span class="hello">Hello, {{ user.username }}</span>
+      <form method="post" action="{% url 'logout' %}" class="inline">{% csrf_token %}<button class="navbutton" type="submit">Logout</button></form>
+    {% else %}
+      <a href="{% url 'login' %}">Login</a><a class="nav-cta" href="{% url 'signup' %}">Create account</a>
+    {% endif %}
+  </div>
+</nav>
+<main class="container">
+{% for message in messages %}<div class="message">{{ message }}</div>{% endfor %}
+{% block content %}{% endblock %}
+</main>
+<footer>PageTurner Bookstore · Django Internship Week 3</footer>
+</body></html>
